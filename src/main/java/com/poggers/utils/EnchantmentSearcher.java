@@ -20,20 +20,25 @@ public class EnchantmentSearcher {
      * @return true if the item matches the query
      */
     public static boolean matchesEnchantmentSearch(ItemStack stack, String query) {
-        String lowerQuery = query.toLowerCase();
-        
-        // Check if this is an enchanted book
-        if (stack.getItem() == Items.ENCHANTED_BOOK) {
-            ItemEnchantmentsComponent storedEnchantments = stack.get(DataComponentTypes.STORED_ENCHANTMENTS);
-            if (storedEnchantments != null && !storedEnchantments.isEmpty()) {
-                return checkEnchantmentsMatch(storedEnchantments, lowerQuery);
+        try {
+            String lowerQuery = query.toLowerCase();
+            
+            // Check if this is an enchanted book
+            if (stack.getItem() == Items.ENCHANTED_BOOK) {
+                ItemEnchantmentsComponent storedEnchantments = stack.getComponents().get(DataComponentTypes.STORED_ENCHANTMENTS);
+                if (storedEnchantments != null && !storedEnchantments.isEmpty()) {
+                    return checkEnchantmentsMatch(storedEnchantments, lowerQuery);
+                }
+            } else {
+                // For other items, check regular enchantments
+                ItemEnchantmentsComponent enchantments = stack.getComponents().get(DataComponentTypes.ENCHANTMENTS);
+                if (enchantments != null && !enchantments.isEmpty()) {
+                    return checkEnchantmentsMatch(enchantments, lowerQuery);
+                }
             }
-        } else {
-            // For other items, check regular enchantments
-            ItemEnchantmentsComponent enchantments = stack.get(DataComponentTypes.ENCHANTMENTS);
-            if (enchantments != null && !enchantments.isEmpty()) {
-                return checkEnchantmentsMatch(enchantments, lowerQuery);
-            }
+        } catch (Exception e) {
+            // If there's any issue accessing enchantments, just skip
+            return false;
         }
         
         return false;
@@ -90,4 +95,5 @@ public class EnchantmentSearcher {
         return "unknown";
     }
 }
+
 

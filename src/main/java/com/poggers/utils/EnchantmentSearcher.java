@@ -25,15 +25,45 @@ public class EnchantmentSearcher {
             
             // Check if this is an enchanted book
             if (stack.getItem() == Items.ENCHANTED_BOOK) {
-                ItemEnchantmentsComponent storedEnchantments = stack.getComponents().get(DataComponentTypes.STORED_ENCHANTMENTS);
-                if (storedEnchantments != null && !storedEnchantments.isEmpty()) {
-                    return checkEnchantmentsMatch(storedEnchantments, lowerQuery);
+                try {
+                    ItemEnchantmentsComponent storedEnchantments = stack.getComponents().get(DataComponentTypes.STORED_ENCHANTMENTS);
+                    if (storedEnchantments != null && !storedEnchantments.isEmpty()) {
+                        return checkEnchantmentsMatch(storedEnchantments, lowerQuery);
+                    }
+                } catch (Throwable e) {
+                    // Fallback: try using direct get
+                    try {
+                        Object component = stack.get(DataComponentTypes.STORED_ENCHANTMENTS);
+                        if (component instanceof ItemEnchantmentsComponent) {
+                            ItemEnchantmentsComponent storedEnchantments = (ItemEnchantmentsComponent) component;
+                            if (!storedEnchantments.isEmpty()) {
+                                return checkEnchantmentsMatch(storedEnchantments, lowerQuery);
+                            }
+                        }
+                    } catch (Throwable ignored) {
+                        // Skip if both methods fail
+                    }
                 }
             } else {
                 // For other items, check regular enchantments
-                ItemEnchantmentsComponent enchantments = stack.getComponents().get(DataComponentTypes.ENCHANTMENTS);
-                if (enchantments != null && !enchantments.isEmpty()) {
-                    return checkEnchantmentsMatch(enchantments, lowerQuery);
+                try {
+                    ItemEnchantmentsComponent enchantments = stack.getComponents().get(DataComponentTypes.ENCHANTMENTS);
+                    if (enchantments != null && !enchantments.isEmpty()) {
+                        return checkEnchantmentsMatch(enchantments, lowerQuery);
+                    }
+                } catch (Throwable e) {
+                    // Fallback: try using direct get
+                    try {
+                        Object component = stack.get(DataComponentTypes.ENCHANTMENTS);
+                        if (component instanceof ItemEnchantmentsComponent) {
+                            ItemEnchantmentsComponent enchantments = (ItemEnchantmentsComponent) component;
+                            if (!enchantments.isEmpty()) {
+                                return checkEnchantmentsMatch(enchantments, lowerQuery);
+                            }
+                        }
+                    } catch (Throwable ignored) {
+                        // Skip if both methods fail
+                    }
                 }
             }
         } catch (Exception e) {

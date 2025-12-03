@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "inventory-search",
+	"version": "${version}",
+	"name": "Inventory Search",
+	"description": "Search inventory and storage GUIs for specified items",
+	"authors": [
+		"FaunaFan1274832"
+	],
+	"contact": {
+		"homepage": "https://github.com/kyle-98",
+		"sources": "https://github.com/kyle-98/inventory-search"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/inventory-search/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.poggers.InventorySearch"
+		],
+		"modmenu": [
+			"com.poggers.config.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"inventory-search.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.16.9",
+		"minecraft": "~1.21.3",
+		"java": ">=21",
+		"fabric-api": "*",
+		"cloth-config": ">=16.0.0"
+	}
+}
